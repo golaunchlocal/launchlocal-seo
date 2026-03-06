@@ -1279,7 +1279,7 @@ function applyLinks(placeholders) {
     replaced++;
   });
   currentPost.content = content;
-  document.getElementById('preview-render').innerHTML = sanitizeHtml(content);
+  document.getElementById('preview-render').innerHTML = sanitizeHtml(content.replace(/<!--[\s\S]*?-->/g, ''));
   document.getElementById('preview-seo').innerHTML    = renderSeoPanel(currentPost);
   document.getElementById('preview-html').innerHTML   = `<pre class="raw-html">${escHtml(content)}</pre>`;
   fetch(`/api/posts/${currentPost.id}`, { method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify({content}) });
@@ -1369,7 +1369,7 @@ async function handleGenerate(e) {
           else if (msg.type==='done') {
             currentPost = msg.post; currentPost.categories = selectedCats; currentPost.tags = selectedTags;
             streamEl.classList.add('hidden'); streamEl.classList.remove('cursor-blink');
-            document.getElementById('preview-render').innerHTML = sanitizeHtml(currentPost.content);
+            document.getElementById('preview-render').innerHTML = sanitizeHtml(currentPost.content.replace(/<!--[\s\S]*?-->/g, ''));
             document.getElementById('preview-seo').innerHTML    = renderSeoPanel(currentPost);
             document.getElementById('preview-html').innerHTML   = `<pre class="raw-html">${escHtml(currentPost.content)}</pre>`;
             switchTab('render'); toolbarEl.style.display = 'flex'; tabsEl.style.display = 'flex';
@@ -1742,7 +1742,7 @@ function escHtml(s) {
 }
 
 function sanitizeHtml(html) {
-  const ok = ['h1','h2','h3','h4','h5','h6','p','br','strong','em','b','i','u','s','ul','ol','li','blockquote','pre','code','a','span','div','table','thead','tbody','tr','th','td','img','script'];
+  const ok = ['h1','h2','h3','h4','h5','h6','p','br','strong','em','b','i','u','s','ul','ol','li','blockquote','pre','code','a','span','div','article','section','hr','figure','figcaption','aside','header','footer','table','thead','tbody','tfoot','tr','th','td','img','script'];
   const d  = document.createElement('div'); d.innerHTML = html;
   d.querySelectorAll('style').forEach(el => el.remove());
   d.querySelectorAll('*').forEach(el => {

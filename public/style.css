@@ -121,7 +121,7 @@ a:hover { text-decoration: underline; }
   background: var(--bg-base);
 }
 
-.section { padding: 28px 32px; max-width: 1200px; margin: 0 auto; }
+.section { padding: 28px 32px; }
 .section.hidden { display: none; }
 
 /* ── Page Header ─────────────────────────────────────────────────────────── */
@@ -360,6 +360,13 @@ textarea { resize: vertical; min-height: 80px; }
 .preview-render li { margin-bottom: 4px; }
 .preview-render strong { color: var(--text-primary); font-weight: 600; }
 .preview-render a { color: var(--accent); }
+.preview-render hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+.preview-render blockquote { border-left: 3px solid var(--accent); padding: 8px 16px; margin: 16px 0; color: var(--text-secondary); font-style: italic; background: var(--bg-elevated); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.preview-render table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; }
+.preview-render th, .preview-render td { padding: 8px 12px; border: 1px solid var(--border); text-align: left; }
+.preview-render th { background: var(--bg-elevated); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .4px; }
+.preview-render code { background: var(--bg-elevated); padding: 2px 5px; border-radius: 3px; font-size: 12px; font-family: 'Courier New', monospace; }
+.preview-render pre { background: var(--bg-elevated); padding: 16px; border-radius: var(--radius); overflow-x: auto; font-size: 12px; font-family: 'Courier New', monospace; margin-bottom: 12px; }
 
 /* Streaming cursor */
 .cursor-blink::after {
