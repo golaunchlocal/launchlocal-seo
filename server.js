@@ -969,10 +969,17 @@ app.delete('/api/posts/:id', (req, res) => {
 
 async function publishToWordPress(post, wpClient, publishStatus, featuredMediaId = null) {
   const creds = Buffer.from(`${wpClient.username}:${wpClient.appPassword}`).toString('base64');
+  const primaryKeyword = (post.keywords || '').split(',')[0].trim();
   const payload = {
     title: post.title, content: post.content, status: publishStatus,
     excerpt: post.excerpt || post.metaDescription, slug: post.slug,
-    categories: post.categories || [], tags: post.tags || []
+    categories: post.categories || [], tags: post.tags || [],
+    // Rank Math SEO fields (ignored gracefully if Rank Math not active)
+    meta: {
+      rank_math_title:         post.title         || undefined,
+      rank_math_description:   post.metaDescription || undefined,
+      rank_math_focus_keyword: primaryKeyword      || undefined
+    }
   };
   if (featuredMediaId) payload.featured_media = featuredMediaId;
   const r = await axios.post(`${wpClient.siteUrl}/wp-json/wp/v2/posts`, payload,
