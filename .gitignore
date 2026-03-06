@@ -1,0 +1,5 @@
+node_modules/
+.env
+gsc-key.json
+data.json
+*.log
